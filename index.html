@@ -1,134 +1,128 @@
-import React, { useMemo, useState } from "react"; import { motion } from "framer-motion"; import { Lock, Eye, EyeOff, ShieldCheck } from "lucide-react";
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hex Recall – Login</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #0f172a, #1e1b4b, #082f49);
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .card {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 20px;
+      padding: 2rem;
+      width: 100%;
+      max-width: 380px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+      text-align: center;
+    }
+    h1 {
+      margin-bottom: 0.25rem;
+    }
+    label {
+      display: block;
+      text-align: left;
+      margin-top: 1rem;
+      font-size: 0.9rem;
+    }
+    input {
+      width: 100%;
+      padding: 0.7rem;
+      margin-top: 0.25rem;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.1);
+      color: white;
+    }
+    input::placeholder {
+      color: rgba(255,255,255,0.5);
+    }
+    button {
+      margin-top: 1.5rem;
+      padding: 0.8rem;
+      width: 100%;
+      border-radius: 12px;
+      border: none;
+      font-weight: bold;
+      cursor: pointer;
+      background: white;
+      color: #0f172a;
+    }
+    .error {
+      margin-top: 0.5rem;
+      font-size: 0.85rem;
+      color: #fecaca;
+    }
+    .success {
+      text-align: center;
+    }
+    .video {
+      margin-top: 1.5rem;
+      aspect-ratio: 16/9;
+    }
+    iframe {
+      width: 100%;
+      height: 100%;
+      border-radius: 12px;
+      border: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="card" id="login-card">
+    <h1>Hex Recall</h1>
+    <p>Sign in to continue</p>
+    <label for="username">Username</label>
+    <input type="text" id="username" placeholder="Enter username" /><label for="password">Password</label>
+<input type="password" id="password" placeholder="Enter password" />
 
-// Demo credentials const DEMO_USER = "project xorgo"; // exact match const DEMO_PASS = "hack"; // exact match
+<div class="error" id="error"></div>
 
-export default function HexRecallLogin() { const [username, setUsername] = useState(""); const [password, setPassword] = useState(""); const [showPassword, setShowPassword] = useState(false); const [error, setError] = useState<string | null>(null); const [status, setStatus] = useState<"form" | "success">("form");
+<button onclick="login()">Sign in</button>
 
-const canSubmit = useMemo(() => username.trim().length > 0 && password.length > 0, [username, password]);
+<details style="margin-top:1rem; font-size:0.8rem; color:#ddd;">
+  <summary>Demo credentials</summary>
+  <div style="margin-top:0.5rem;">
+    Username: <code>project xorgo</code><br>
+    Password: <code>hack</code>
+  </div>
+</details>
 
-function handleSubmit(e: React.FormEvent) { e.preventDefault(); const u = username.trim(); if (u === DEMO_USER && password === DEMO_PASS) { setStatus("success"); setError(null); return; } setError("Invalid credentials. Try the demo credentials shown below."); }
-
-function reset() { setUsername(""); setPassword(""); setShowPassword(false); setError(null); setStatus("form"); }
-
-return ( <div className="min-h-screen w-full bg-gradient-to-br from-slate-900 via-indigo-950 to-sky-900 flex items-center justify-center p-6"> {status === "form" ? ( <motion.main initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} className="relative mx-auto w-full max-w-md" > <div className="absolute -inset-0.5 rounded-3xl bg-gradient-to-tr from-cyan-400/30 via-indigo-500/30 to-fuchsia-400/30 blur-2xl" aria-hidden />
-
-<section className="relative rounded-3xl border border-white/10 bg-white/10 backdrop-blur-xl shadow-2xl">
-        <header className="px-8 pt-8 text-center select-none">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-white/10 border border-white/15 shadow">
-            <Lock className="h-7 w-7 text-white" aria-hidden />
-          </div>
-          <h1 className="mt-4 text-2xl font-semibold tracking-tight text-white">Hex Recall</h1>
-          <p className="mt-1 text-sm text-white/70">Sign in to continue</p>
-        </header>
-
-        <form onSubmit={handleSubmit} className="px-8 pt-6 pb-8 space-y-4">
-          <div>
-            <label htmlFor="username" className="block text-sm font-medium text-white/90">Username</label>
-            <input
-              id="username"
-              name="username"
-              type="text"
-              autoComplete="username"
-              placeholder="Enter username"
-              value={username}
-              onChange={(e) => setUsername(e.target.value)}
-              className="mt-2 w-full rounded-2xl border border-white/15 bg-white/10 px-4 py-3 text-white placeholder-white/50 outline-none ring-0 focus:border-cyan-300/60"
-              aria-invalid={!!error}
-              aria-describedby={error ? "form-error" : undefined}
-            />
-          </div>
-
-          <div>
-            <label htmlFor="password" className="block text-sm font-medium text-white/90">Password</label>
-            <div className="mt-2 relative">
-              <input
-                id="password"
-                name="password"
-                type={showPassword ? "text" : "password"}
-                autoComplete="current-password"
-                placeholder="Enter password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                className="w-full rounded-2xl border border-white/15 bg-white/10 px-4 py-3 pr-12 text-white placeholder-white/50 outline-none focus:border-cyan-300/60"
-              />
-              <button
-                type="button"
-                onClick={() => setShowPassword((s) => !s)}
-                className="absolute inset-y-0 right-2 my-auto inline-flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/10 text-white/80 hover:bg-white/20 focus:outline-none"
-                aria-label={showPassword ? "Hide password" : "Show password"}
-              >
-                {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
-              </button>
-            </div>
-          </div>
-
-          {error && (
-            <p id="form-error" role="alert" className="text-sm text-rose-200/90">
-              {error}
-            </p>
-          )}
-
-          <button
-            type="submit"
-            disabled={!canSubmit}
-            className="mt-2 w-full rounded-2xl px-4 py-3 font-semibold text-slate-900 bg-white/90 hover:bg-white disabled:opacity-50 disabled:cursor-not-allowed"
-          >
-            Sign in
-          </button>
-
-          <div className="pt-2 text-xs text-white/60">
-            <details className="select-text">
-              <summary className="cursor-pointer">Demo credentials</summary>
-              <div className="mt-2 rounded-xl border border-white/10 bg-white/5 p-3">
-                <div><span className="text-white/80">Username:</span> <code className="text-white/90">{DEMO_USER}</code></div>
-                <div><span className="text-white/80">Password:</span> <code className="text-white/90">{DEMO_PASS}</code></div>
-              </div>
-            </details>
-          </div>
-        </form>
-
-        <footer className="px-8 pb-6">
-          <p className="text-center text-[11px] text-white/50">
-            This is a front‑end demo only. No data is sent to a server.
-          </p>
-        </footer>
-      </section>
-    </motion.main>
-  ) : (
-    <motion.section
-      initial={{ opacity: 0, y: 16 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5 }}
-      className="mx-auto w-full max-w-lg text-center"
-    >
-      <div className="relative rounded-3xl border border-emerald-300/30 bg-emerald-500/10 backdrop-blur-xl p-10 shadow-2xl">
-        <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-emerald-400/20 border border-emerald-200/30">
-          <ShieldCheck className="h-8 w-8 text-emerald-200" aria-hidden />
-        </div>
-        <h2 className="text-2xl font-semibold text-white">Access granted</h2>
-        <p className="mt-2 text-white/80">Welcome to <span className="font-medium">Hex Recall</span>.</p>
-
-        {/* YouTube embed */}
-        <div className="mt-6 aspect-video w-full overflow-hidden rounded-2xl border border-white/10 shadow">
-          <iframe
-            className="h-full w-full"
-            src="https://www.youtube.com/embed/jCmPIV1SYUw?si=O_atFpDGCUCJ1I8z"
-            title="YouTube video"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowFullScreen
-          ></iframe>
-        </div>
-
-        <button
-          onClick={reset}
-          className="mt-6 inline-flex items-center gap-2 rounded-2xl border border-white/10 bg-white/90 px-5 py-3 font-semibold text-slate-900 hover:bg-white"
-        >
-          Log out
-        </button>
-      </div>
-    </motion.section>
-  )}
-</div>
-
-); }
-
+  </div>  <div class="card success" id="success-card" style="display:none;">
+    <h2>Access granted</h2>
+    <p>Welcome to <strong>Hex Recall</strong>.</p>
+    <div class="video">
+      <iframe src="https://www.youtube.com/embed/jCmPIV1SYUw?si=O_atFpDGCUCJ1I8z" allowfullscreen></iframe>
+    </div>
+    <button onclick="logout()" style="margin-top:1.5rem;">Log out</button>
+  </div>  <script>
+    function login() {
+      const user = document.getElementById('username').value.trim();
+      const pass = document.getElementById('password').value;
+      const error = document.getElementById('error');
+      if (user === 'project xorgo' && pass === 'hack') {
+        document.getElementById('login-card').style.display = 'none';
+        document.getElementById('success-card').style.display = 'block';
+        error.textContent = '';
+      } else {
+        error.textContent = 'Invalid credentials. Try the demo ones below.';
+      }
+    }
+    function logout() {
+      document.getElementById('login-card').style.display = 'block';
+      document.getElementById('success-card').style.display = 'none';
+      document.getElementById('username').value = '';
+      document.getElementById('password').value = '';
+      document.getElementById('error').textContent = '';
+    }
+  </script></body>
+</html>
